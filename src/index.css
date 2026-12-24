@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #090e1a;
+  --bg-surface: #101726;
+  --bg-surface-elevated: #151e31;
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --border-hover: rgba(148, 163, 184, 0.28);
+  --accent-sky: #38bdf8;
+  --accent-emerald: #34d399;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: #f1f5f9;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    caret-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  button, a, input, textarea {
+    font-family: inherit;
+  }
+
+  input, textarea, [contenteditable="true"] {
+    caret-color: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft nocturnal ambient backdrop */
+.sanctuary-ambient {
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 15%, rgba(56, 189, 248, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 20%, rgba(129, 140, 248, 0.07), transparent 60%),
+    radial-gradient(ellipse 65% 50% at 50% 95%, rgba(52, 211, 153, 0.05), transparent 60%);
+}
+
+/* Gentle view entrance */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.view-enter {
+  animation: viewEnter 0.42s var(--ease-settle) forwards;
+}
+
+/* Smooth inner tab panel entrance */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.panel-enter {
+  animation: panelEnter 0.34s var(--ease-settle) forwards;
+}
+
+/* Smooth problem swap transition */
+@keyframes problemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.problem-enter {
+  animation: problemEnter 0.3s var(--ease-settle) forwards;
+}
+
+/* Soft reveal for hints, feedback, and worksheets */
+@keyframes softReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.soft-reveal {
+  animation: softReveal 0.28s var(--ease-settle) forwards;
+}
+
+/* Animated nav underline */
+@keyframes navUnderline {
+  from {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.nav-indicator {
+  transform-origin: center;
+  animation: navUnderline 0.28s var(--ease-settle) forwards;
+}
+
+/* Smooth CSS Grid accordion (animates both open and close!) */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.32s var(--ease-settle), opacity 0.25s ease;
+}
+
+.accordion-body[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-body > div {
+  overflow: hidden;
+}
+
+/* Subtle celebration sparks */
+@keyframes sparkBurst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+
+.spark-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 100;
+  animation: sparkBurst 0.8s var(--ease-settle) forwards;
+}
+
+.cursor-glow {
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.085) 0%,
+    rgba(129, 140, 248, 0.04) 36%,
+    transparent 68%
+  );
+  will-change: transform, opacity;
+}
+
+.sanctuary-card {
+  transition: transform 0.28s var(--ease-settle), border-color 0.25s ease,
+    box-shadow 0.28s var(--ease-settle), background-color 0.25s ease;
+}
+
+.sanctuary-card:hover {
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow: 0 14px 36px -14px rgba(2, 6, 23, 0.6);
+}
+
+/* Crisp subtle university formula square hover */
+.formula-square {
+  transition: transform 0.24s var(--ease-settle), border-color 0.24s ease,
+    background-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.formula-square:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: 0 10px 24px -10px rgba(56, 189, 248, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-enter,
+  .panel-enter,
+  .problem-enter,
+  .soft-reveal,
+  .nav-indicator,
+  .spark-particle {
+    animation: none;
+  }
+  .accordion-body,
+  .sanctuary-card,
+  .formula-square {
+    transition-duration: 0.01ms !important;
+  }
+  .cursor-glow {
+    display: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Kvant Sanctuary",
+  "description": "Infinitium — Beyond the Boundaries of Knowledge. O'qituvchi va talabalar uchun fizika va matematika bo'yicha tushuntirishlar, formulalar, M. Usmanov masalalari va cheksiz amaliy mashqlar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
