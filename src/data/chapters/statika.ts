@@ -8,8 +8,10 @@ export const STATIKA_CHAPTERS: Record<number, ChapterContent> = {
     ],
     theory: [
       { q: 'Kuch yelkasi nima?', a: 'Aylanish o‘qidan kuchning ta’sir chizig‘igacha bo‘lgan eng qisqa (perpendikulyar) masofa.' },
-      { q: 'Kuch momenti nima va XBS dagi birligi?', a: 'Kuchning uning yelkasiga ko‘paytmasiga teng vektor kattalik: M = F · d. Birligi: N·m.' },
-      { q: 'Richag nima?', a: 'Aylanish o‘qi atrofida aylana oladigan qattiq jism.' },
+      { q: 'Kuch momenti nima?', a: 'Kuchning uning yelkasiga ko‘paytmasiga teng bo‘lgan fizik kattalik (M = F · d).' },
+      { q: 'Kuch momenti qanday kattalik?', a: 'Vektor kattalik (aylanish yo‘nalishi bilan belgilanadi).' },
+      { q: 'Kuch momentining XBS dagi birligi nima?', a: 'N·m (Nyuton ko‘paytirilgan metr).' },
+      { q: 'Richag nima?', a: 'Qo‘zg‘almas aylanish o‘qi (tayanch nuqtasi) atrofida aylana oladigan qattiq jism.' },
       { q: 'Mexanikaning oltin qoidasini ayting.', a: 'Hech qanday oddiy mexanizm ishdan yutuq bermaydi: kuchdan necha marta yutsak, yo‘ldan shuncha marta yutqazamiz.' },
     ],
     problems: [

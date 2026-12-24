@@ -118,17 +118,24 @@ export default function App() {
       {/* Clean 3-Zone Top Bar */}
       <header className="sticky top-0 z-40 border-b border-slate-400/12 bg-[#090E1A]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:gap-8 sm:px-8">
-          {/* Zone 1: Brand Emblem & Wordmark */}
+          {/* Zone 1: Brand Emblem, Wordmark & Quiet Creator Watermark */}
           <button
             type="button"
             onClick={() => {
               setView('home');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-slate-50 whitespace-nowrap shrink-0 cursor-pointer hover:text-sky-200 transition"
+            className="group inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-slate-50 whitespace-nowrap shrink-0 cursor-pointer hover:text-sky-200 transition"
           >
             <BrandMark size="md" />
             <span>Infinitium</span>
+            <span
+              aria-hidden="true"
+              className="hidden lg:inline-block h-3.5 w-px bg-slate-500/35"
+            />
+            <span className="hidden lg:inline-block font-mono text-[11px] font-normal tracking-wide text-slate-400/70 transition-colors duration-150 group-hover:text-slate-200">
+              Malika Vafoyeva
+            </span>
           </button>
 
           {/* Zone 2: Primary Navigation */}
@@ -240,44 +247,52 @@ export default function App() {
 
       {/* Minimal Engineering Footer */}
       <footer className="relative z-10 mt-10 border-t border-slate-400/12 bg-[#090E1A]/75">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 py-6 sm:flex-row sm:items-center sm:px-8">
-          <button
-            type="button"
-            onClick={() => {
-              setView('home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="inline-flex items-center gap-2.5 text-left transition hover:text-slate-100 cursor-pointer"
-          >
-            <BrandMark size="sm" />
-            <span className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
-              <span className="font-display text-sm font-semibold text-slate-100">
-                Infinitium
+        <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <button
+              type="button"
+              onClick={() => {
+                setView('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-2.5 text-left transition hover:text-slate-100 cursor-pointer"
+            >
+              <BrandMark size="sm" />
+              <span className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
+                <span className="font-display text-sm font-semibold text-slate-100">
+                  Infinitium
+                </span>
+                <span className="text-slate-600" aria-hidden="true">
+                  ·
+                </span>
+                <span>Beyond the Boundaries of Knowledge.</span>
               </span>
-              <span className="text-slate-600" aria-hidden="true">
-                ·
-              </span>
-              <span>Beyond the Boundaries of Knowledge.</span>
-            </span>
-          </button>
+            </button>
 
-          <nav aria-label="Footer navigation" className="flex items-center gap-5 text-xs text-slate-400">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setView(item.id);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className={`transition whitespace-nowrap cursor-pointer ${
-                  view === item.id ? 'text-sky-300' : 'hover:text-slate-200'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
+            <nav aria-label="Footer navigation" className="flex items-center gap-5 text-xs text-slate-400">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setView(item.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`transition whitespace-nowrap cursor-pointer ${
+                    view === item.id ? 'text-sky-300' : 'hover:text-slate-200'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          <div className="mt-5 border-t border-slate-400/10 pt-4">
+            <p className="font-mono text-xs text-slate-400 tabular-nums">
+              © 2026 Malika Vafoyeva
+            </p>
+          </div>
         </div>
       </footer>
     </div>
